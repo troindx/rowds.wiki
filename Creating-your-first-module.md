@@ -17,7 +17,7 @@ To pass variables, simply add them after the controller in this way. YOURURL/cli
 
 Any information you need to pass to the view you can store it in the $view object. the $view object is a standardclass object where you can store any information or other objects in order for them to appear on the view. In this case we are storing a simple string, but in your app specific this could be anything, from strings, to numbers, calculations, database arrays or objects.
 
-The generate() method will load the view associated to this controller. If no argument is specified, ROWDS will load the file associated to the controller. By default, each controller has an associated view in the views folder. Hence, the mainController will load mainView.php. The getClientsController() will load the getClientsView.php file, the loadMagicUnicornController() will load the loadMagicUnicornView.php and so on. If you want to change the view to something else (because for instance, your controller will have different views depending on a given variablevariable) just pass the name of the view to the generate method, and that will be the file ROWDS loads (for instance, `$this->generate('tacos')` will load the tacos.php file inside the views folder) 
+The generate() method will load the view associated to this controller. If no argument is specified, ROWDS will load the file associated to the controller. By default, each controller has an associated view in the views folder. Hence, the mainController will load mainView.php. The getClientsController() will load the getClientsView.php file, the loadMagicUnicornController() will load the loadMagicUnicornView.php and so on. If you want to change the view to something else (because for instance, your controller will have different views depending on a given variable) just pass the name of the view to the generate method, and that will be the file ROWDS loads (for instance, `$this->generate('tacos')` will load the tacos.php file inside the views folder) 
 
 Create a new folder inside the test folder we created before and name it "views". Once inside, create the file "mainview.php". Here is where your HTML code will start. Copy paste the following
 
@@ -27,7 +27,7 @@ This is pretty straight forward right? That's how you work.
 
 ##Creating a HANDLER
 
-Lets imagine our app needs a Handler to act as a middleware. Create a folder and name it "handlers", Once there, create a file and name it "DatabaseHandler.php". You can call this however you like. All files in the Handlers folder will be loaded. In Our case we are gonna set up a basic handler that only has a function to add up numbers, but here you'd normally load data from a database like MYSQL or MONGODB.
+Lets imagine our app needs a Handler to act as a middleware. Create a folder and name it "handlers", Once there, create a file and name it "DatabaseHandler.php". You can call this however you like. All files in the Handlers folder will be loaded. For demonstration purposes, in our case we are gonna set up a basic handler that only has a function to add up numbers, but here you'd normally load data from a database like MYSQL or MONGODB. We will cover this later.
 
     <?php
     Class DatabaseHandler
@@ -40,4 +40,23 @@ Lets imagine our app needs a Handler to act as a middleware. Create a folder and
     }
 ?>
 
-heading back to the testController.php
+heading back to the testController.php. Since the DatabaseHandler is inside the handlers file. You can instance new classes of it.
+
+    class test extends ViewHelper
+    {
+     public function mainController()
+     {
+      $DBH = new DatabaseHandler();
+      $this->view->numbers = $DBH->addTwoNumbers($_GET['a'],$_GET['b']);
+      $this->generate()
+     }
+    }
+
+Our view (views/testView.php) will now print the result.
+
+     <div class="test"><?php echo $view->numbers;?>
+
+Extremely straight forward, right? :-D
+***
+If (for some weird reason) you do not wish to use SEO or SEF URL, the URL variables for ROWDS are  ?option=moduleName&action=actionName
+
