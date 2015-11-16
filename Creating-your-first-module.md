@@ -54,9 +54,11 @@ heading back to the testController.php. Since the DatabaseHandler is inside the 
 
 Our view (views/testView.php) will now print the result.
 
-     <div class="test"><?php echo $view->numbers;?>
+     <div class="test"><?php echo $view->numbers;?></div>
 
 Extremely straight forward, right? :-D
+
 ***
+
 If (for some weird reason) you do not wish to use SEO or SEF URL, the URL variables for ROWDS are  ?option=moduleName&action=actionName
 
